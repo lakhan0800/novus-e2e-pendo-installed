@@ -1,0 +1,6 @@
+node_modules/
+dist/
+
+# Pendo build tracking: generated runtime module and private build manifest
+src/pendo-build.js
+.pendo-build/

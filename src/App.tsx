@@ -1,11 +1,13 @@
 import { useEffect, useState } from "react";
 import { NavLink, Route, Routes } from "react-router-dom";
 import { AssistantPanel } from "./components/AssistantPanel";
+import { buildId } from "./pendo-build";
 
 declare global {
   interface Window {
     pendo?: {
       initialize: (options: {
+        buildId?: string;
         visitor: { id: string; email?: string; role?: string };
         account: { id: string; name?: string };
       }) => void;
@@ -52,6 +54,7 @@ export function App() {
       .then((me: Agent) => {
         setAgent(me);
         window.pendo?.initialize({
+          buildId,
           visitor: { id: me.id, email: me.email, role: me.role },
           account: { id: me.teamId, name: me.teamName },
         });
