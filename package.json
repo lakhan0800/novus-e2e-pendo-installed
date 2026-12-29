@@ -5,8 +5,9 @@
   "description": "Brightdesk help-desk web app with Pendo already installed. Setup scenario fixture for Novus (PX-274).",
   "type": "module",
   "scripts": {
-    "dev": "vite",
-    "build": "tsc --noEmit && vite build"
+    "dev": "pendo build create --manifest=.pendo-build/manifest.json --output=src/pendo-build.js && vite",
+    "build": "pendo build create --manifest=.pendo-build/manifest.json --output=src/pendo-build.js && tsc --noEmit && vite build && npm run pendo:register",
+    "pendo:register": "pendo build register --manifest=.pendo-build/manifest.json --apiKey=47d96a57-b2ea-4acd-8d49-457eadd7cb38 --env=io --endpoint=https://data.pendo-dev.pendo-dev.com"
   },
   "dependencies": {
     "react": "^19.0.0",
@@ -14,6 +15,7 @@
     "react-router-dom": "^7.1.1"
   },
   "devDependencies": {
+    "@pendo/web-sdk": "https://registry.npmjs.org/@pendo/web-sdk/-/web-sdk-2.355.1.tgz",
     "@types/react": "^19.0.0",
     "@types/react-dom": "^19.0.0",
     "@vitejs/plugin-react": "^4.3.4",
